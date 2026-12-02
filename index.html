@@ -1202,39 +1202,42 @@ function startTyping(){
 </script>
 
 
+
 <script>
 (function(){
     const overlay = document.getElementById('unlockOverlay');
     const input = document.getElementById('unlockInput');
     const error = document.getElementById('unlockError');
     const button = document.getElementById('unlockStartBtn');
+
     function tryUnlock(){
         if(input.value.trim() === 'love'){
             error.hidden = true;
             overlay.remove();
             document.body.style.overflow = '';
             window.scrollTo({top:0});
-            startTyping();
-            
-        } else overlay.remove();
-document.body.style.overflow = '';
-window.scrollTo({top:0});
-startTyping();
 
-audio.play().then(() => {
-    playIcon.className = 'fa-solid fa-pause';
-    disc.classList.add('spinning');
-    soundWave.classList.add('playing');
-}).catch(() => {
-    console.log('اضغط تشغيل الأغنية');
-});
+            startTyping();
+
+            audio.play().then(() => {
+                setPlaying(true);
+            }).catch(() => {
+                console.log('اضغط تشغيل الأغنية');
+            });
+
+        } else {
             error.hidden = false;
             input.focus();
             input.select();
         }
     }
+
     button.addEventListener('click', tryUnlock);
-    input.addEventListener('keydown', function(e){ if(e.key === 'Enter') tryUnlock(); });
+
+    input.addEventListener('keydown', function(e){
+        if(e.key === 'Enter') tryUnlock();
+    });
+
     input.focus();
 })();
 </script>
