@@ -758,7 +758,7 @@
             <!-- العنوان من الأدمن -->
             <h1 class="fancy-title">ينور عيني</h1>
             <!-- نص الرسالة من الأدمن -->
-            <div id="hiddenMessage" style="display:none">انا بعشقك ي بطتي انا عاملك ده بمناسبه السنه الجديده تعالي اوريكي اللي عملتهولك ونفتكر كل حاجه بينا ❤</div>
+            <div id="hiddenMessage" style="display:none">انا بعشقك ي بطتي اوي بصي انا عاملك ده بمناسبه السنه الجديده تعالي اوريكي اللي عملتهولك ونفتكر كل حاجه بينا ❤</div>
             <div class="romantic-text" id="typewriterText"><span class="cursor"></span></div>
             <button class="start-btn" id="startBtn">💖 next 💖</button>
         </div>
@@ -1215,7 +1215,19 @@ function startTyping(){
             document.body.style.overflow = '';
             window.scrollTo({top:0});
             startTyping();
-        } else {
+            
+        } else overlay.remove();
+document.body.style.overflow = '';
+window.scrollTo({top:0});
+startTyping();
+
+audio.play().then(() => {
+    playIcon.className = 'fa-solid fa-pause';
+    disc.classList.add('spinning');
+    soundWave.classList.add('playing');
+}).catch(() => {
+    console.log('اضغط تشغيل الأغنية');
+});
             error.hidden = false;
             input.focus();
             input.select();
