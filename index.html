@@ -1097,7 +1097,7 @@ function typeWriter(){
         const ch = fullText.charAt(idx);
         idx++;
 
-        const delay = '،.!؟\n'.includes(ch) ? 450 : 110;
+        const delay = '،.!؟\n'.includes(ch) ? 200 : 45;
         setTimeout(typeWriter, delay);
     } else {
         showBtn();
