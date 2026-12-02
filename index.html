@@ -1079,30 +1079,42 @@
 
 
     /* ===== TYPEWRITER ===== */
-    const fullText = document.getElementById('hiddenMessage').textContent.trim();
-    const textEl   = document.getElementById('typewriterText');
-    const startBtn = document.getElementById('startBtn');
-    let idx = 0, cur = '';
+const fullText = document.getElementById('hiddenMessage').textContent.trim();
+const textEl = document.getElementById('typewriterText');
+const startBtn = document.getElementById('startBtn');
 
-    function showBtn(){ startBtn.classList.add('show'); }
+let idx = 0, cur = '';
+let typingStarted = false;
 
-    function typeWriter(){
-        if(idx < fullText.length){
-            cur += fullText.charAt(idx);
-            textEl.innerHTML = cur + '<span class="cursor"></span>';
-            idx++;
-            const ch = fullText.charAt(idx-1);
-            setTimeout(typeWriter, (ch==='،'||ch==='.'||ch==='\n') ? 300 : 40);
-        } else { showBtn(); }
+function showBtn(){
+    startBtn.classList.add('show');
+}
+
+function typeWriter(){
+    if(idx < fullText.length){
+        cur += fullText.charAt(idx);
+        textEl.innerHTML = cur + '<span class="cursor"></span>';
+        const ch = fullText.charAt(idx);
+        idx++;
+
+        const delay = '،.!؟\n'.includes(ch) ? 450 : 110;
+        setTimeout(typeWriter, delay);
+    } else {
+        showBtn();
     }
+}
+
+function startTyping(){
+    if(typingStarted) return;
+    typingStarted = true;
 
     if(fullText.length > 0){
-        setTimeout(typeWriter, 800);
+        setTimeout(typeWriter, 600);
     } else {
         textEl.innerHTML = '<span class="cursor"></span>';
         showBtn();
     }
-
+}
     /* ===== COUNTDOWN ===== */
     function updateCountdown(){
         const d = Date.now() - startDate;
